@@ -1,0 +1,21 @@
+app:
+  name: "APEX-AU Financial Graph"
+  environment: "development"
+  debug: true
+
+ingestion:
+  chunk_size: 512
+  chunk_overlap: 20
+  # Where to look for PDFs
+  raw_data_path: "./data/raw"
+
+llm:
+  # We use the internal model names here
+  default_model: "llama-3.1-8b-instant"
+  smart_model: "llama-3.3-70b-versatile"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+
+neo4j:
+  # Connection timeouts (in seconds)
+  connection_timeout: 30
+  max_connection_lifetime: 3600
