@@ -11,6 +11,22 @@ import os
 import sys
 import asyncio
 import streamlit as st
+from dotenv import load_dotenv
+
+# Load local environment (for when you run on your laptop)
+load_dotenv()
+
+# --- BRIDGE CODE: CONNECT STREAMLIT SECRETS TO ENVIRONMENT ---
+# This makes sure LlamaIndex/Groq can find your keys in the Cloud
+required_keys = [
+    "GROQ_API_KEY", 
+    "NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD", 
+    "HF_TOKEN"
+]
+
+for key in required_keys:
+    if key in st.secrets:
+        os.environ[key] = st.secrets[key]
 
 # --- Path Configuration ---
 current_dir = os.path.dirname(os.path.abspath(__file__))
